@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PillTrack Pro - Gestión Multi-Paciente</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="notification-container" class="notification-container"></div>
+    <div id="auth-container" class="auth-overlay">
+        <div class="auth-box">
+            <div class="auth-header">
+                <span class="logo-icon">💊</span>
+                <h1>PillTrack Secure</h1>
+            </div>
+
+            <div id="login-section">
+                <h2>Iniciar Sesión</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="l-username">Usuario</label>
+                        <input type="text" id="l-username" placeholder="Ingresa tu usuario" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="l-password">Contraseña</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="l-password" placeholder="Tu contraseña" required>
+                            <button type="button" class="toggle-password" tabindex="-1">👁️</button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-submit">Entrar</button>
+                </form>
+                <p class="auth-footer">¿No tienes cuenta? <a href="#" id="show-register">Regístrate aquí</a></p>
+            </div>
+
+            <div id="register-section" style="display: none;">
+                <h2>Crear Cuenta</h2>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="r-username">Usuario</label>
+                        <input type="text" id="r-username" placeholder="Crea un nombre de usuario" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="r-password">Contraseña</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="r-password" placeholder="Mínimo 6 caracteres" required>
+                            <button type="button" class="toggle-password" tabindex="-1">👁️</button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-submit">Registrar</button>
+                </form>
+                <p class="auth-footer">¿Ya tienes cuenta? <a href="#" id="show-login">Inicia sesión</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-layout" id="main-app" style="display: none;">
+        <!-- Sidebar para Pacientes -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <span class="logo-icon">💊</span>
+                <h1>PillTrack</h1>
+            </div>
+            <nav class="patient-nav">
+                <h3>Pacientes</h3>
+                <ul id="patient-list">
+                    <!-- Pacientes inyectados aquí -->
+                </ul>
+                <button id="new-patient-btn" class="btn-ghost">+ Añadir Paciente</button>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="logout-btn" class="btn-logout">Cerrar Sesión</button>
+                <p>v3.0 Profesional</p>
+            </div>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="active-patient-info">
+                    <h2 id="current-patient-display">Cargando...</h2>
+                </div>
+                <div class="top-actions">
+                    <button id="add-pill-btn" class="btn-primary">Nueva Pastilla</button>
+                    <button id="mobile-menu-btn" class="mobile-only">☰</button>
+                </div>
+            </header>
+
+            <div class="dashboard-scrollable">
+                <section class="content-grid">
+                    <!-- Stock a la derecha/arriba -->
+                    <div class="card stock-card">
+                        <header class="card-header">
+                            <h3>Inventario de Medicación</h3>
+                        </header>
+                        <div id="stock-list" class="stock-list">
+                            <!-- Stock cards -->
+                        </div>
+                    </div>
+
+                    <!-- Calendario principal -->
+                    <div class="card calendar-card">
+                        <header class="calendar-header">
+                            <div class="month-title">
+                                <h3 id="calendar-month">Mes Año</h3>
+                            </div>
+                            <div class="calendar-nav">
+                                <button id="prev-month">←</button>
+                                <button id="next-month">→</button>
+                            </div>
+                        </header>
+                        <div id="calendar-grid" class="calendar-grid">
+                            <div class="calendar-day-header">Lun</div>
+                            <div class="calendar-day-header">Mar</div>
+                            <div class="calendar-day-header">Mié</div>
+                            <div class="calendar-day-header">Jue</div>
+                            <div class="calendar-day-header">Vie</div>
+                            <div class="calendar-day-header">Sáb</div>
+                            <div class="calendar-day-header">Dom</div>
+                            <!-- Días inyectados -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Modals -->
+        <div id="pill-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn close-modal">&times;</span>
+                <h2>Añadir Medicamento</h2>
+                <form id="pill-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="p-patient">Paciente</label>
+                            <input type="text" id="p-patient" required placeholder="Nombre del paciente (ej: Carlos)">
+                        </div>
+                        <div class="form-group">
+                            <label for="p-name">Medicamento</label>
+                            <input type="text" id="p-name" required placeholder="Ej: Paracetamol 500mg">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="p-dosage">Dosis diaria</label>
+                            <input type="number" id="p-dosage" step="0.1" required placeholder="Ej: 1">
+                        </div>
+                        <div class="form-group">
+                            <label for="p-unit">Unidad</label>
+                            <input type="text" id="p-unit" required placeholder="Ej: comprimidos">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="p-stock">Stock Inicial</label>
+                        <input type="number" id="p-stock" step="0.1" required
+                            placeholder="¿Cuántas unidades tienes hoy?">
+                    </div>
+                    <button type="submit" class="btn-submit">Guardar Medicamento</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="topup-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn close-topup">&times;</span>
+                <h2>Recargar Stock</h2>
+                <form id="topup-form">
+                    <input type="hidden" id="topup-pill-id">
+                    <div class="form-group">
+                        <label for="topup-amount">Cantidad a añadir</label>
+                        <input type="number" id="topup-amount" step="0.1" required placeholder="Ej: 30">
+                    </div>
+                    <button type="submit" class="btn-submit">Añadir al Stock</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="patient-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" id="close-patient-modal">&times;</span>
+                <h2>Nuevo Paciente</h2>
+                <form id="patient-form">
+                    <div class="form-group">
+                        <label for="new-patient-name">Nombre del Paciente</label>
+                        <input type="text" id="new-patient-name" required placeholder="Ej: Carlos">
+                    </div>
+                    <button type="submit" class="btn-submit">Crear Paciente</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
